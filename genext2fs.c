@@ -2782,7 +2782,7 @@ add2fs_from_tarball(filesystem *fs, uint32 this_nod, FILE * fh, int squash_uids,
 			error_msg_and_die("tarball corrupted");
 		filesize = OCTAL_READ(tarhead->filesize);
 		padding = rndup(filesize, TAR_BLOCKSIZE) - filesize;
-		mtime = OCTAL_READ(tarhead->mtime);
+		mtime = fs_timestamp? OCTAL_READ(tarhead->mtime) : 0;
 		ctime = fs_timestamp;
 		uid = OCTAL_READ(tarhead->uid);
 		gid = OCTAL_READ(tarhead->gid);
@@ -3059,8 +3059,8 @@ add2fs_from_tarball(filesystem *fs, uint32 this_nod, FILE * fh, int squash_uids,
 			// content
 		else {
 			uint32 entry_nod = 0;
-			ctime = archive_entry_ctime(entry);
-			mtime = archive_entry_mtime(entry);
+			ctime = fs_timestamp? archive_entry_ctime(entry) : 0;
+			mtime = fs_timestamp? archive_entry_mtime(entry) : 0;
 			switch(mode & S_IFMT)
 			{
 #if HAVE_STRUCT_STAT_ST_RDEV
@@ -3170,7 +3170,7 @@ add2fs_from_file(filesystem *fs, uint32 this_nod, FILE * fh, uint32 fs_timestamp
 
 	fstat(fileno(fh), &st);
 	ctime = fs_timestamp;
-	mtime = st.st_mtime;
+	mtime = fs_timestamp? st.st_mtime: 0;
 	while(getline(&line, &len, fh) >= 0)
 	{
 		mode = uid = gid = major = minor = 0;
@@ -3330,7 +3330,7 @@ add2fs_from_dir(filesystem *fs, uint32 this_nod, int squash_uids, int squash_per
 		uid = st.st_uid;
 		gid = st.st_gid;
 		ctime = fs_timestamp;
-		mtime = st.st_mtime;
+		mtime = fs_timestamp? st.st_mtime : 0;
 		name = dent->d_name;
 		mode = get_mode(&st);
 		if(squash_uids)
