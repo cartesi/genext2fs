@@ -113,12 +113,12 @@ Make files with holes.
 .BI "\-f, \-\-faketime"
 Use a timestamp of 0 for inode and filesystem creation, instead of the present. Useful for testing. See also SOURCE_DATE_EPOCH.
 .TP
-.BI "\-q, \-\-squash"
-Squash permissions and owners (same as -P -U).
+.BI "\-q, \-\-squash <id>"
+Squash permissions and owners (same as -P -U <id>).
 .TP
-.BI "\-U, \-\-squash\-uids"
+.BI "\-U, \-\-squash\-uids <id>"
 Squash ownership of inodes added using the -d option, making them all
-owned by root:root.
+owned by <id>:<id>.
 .TP
 .BI "\-P, \-\-squash\-perms"
 Squash permissions of inodes added using the -d option. Analogous to

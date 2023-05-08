@@ -123,14 +123,14 @@ Make files with holes.
 Use a timestamp of 0 for inode and filesystem creation, instead of the
 present. Useful for testing. See also `SOURCE_DATE_EPOCH` below.
 
-**-q, --squash**
+**-q, --squash id**
 
-Squash permissions and owners (same as -P -U).
+Squash permissions and owners (same as `-P -U id`).
 
-**-U, --squash-uids**
+**-U, --squash-uids id**
 
 Squash ownership of inodes added using the -d option, making them all
-owned by root:root.
+owned by **id:id**.
 
 **-P, --squash-perms**
 
