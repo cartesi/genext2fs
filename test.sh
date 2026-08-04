@@ -88,32 +88,35 @@ atest() {
 # replace the following lines with the output of
 # sudo sh test-mount.sh|grep test
 
-dtest 06bd978bfbc5dc10bec8f20405569131 4096 1024 0
-dtest 5916ef8b54803e793ed239514c94f4e5 2048 2048 0
-dtest 8b335fe50767f404a661470f83def85c 1024 4096 0
-dtest fb63ff0aabb08eb8046e9465ed351aa7 8193 1024 0
-dtest ed28e26628bd03f9bc3b118023f53ee7 8194 1024 0
-dtest 2787260fe879db1062b23d4e4dceb3a7 8193 4096 0
-dtest 868328932d2e10f67b223dc5e1889f02 8194 2048 0
-dtest 9d0574181f7dbb22a7c30a5d8d7532ca 4096 1024 1
-dtest a1d30accb00acd75b671785c09ec9c9b 1024 4096 1
-dtest 0fd7245c9cdfe950ccecac8cc1d2419b 4096 1024 12288
-dtest 900a2d44239af4a90bb68f3e1b79ecb6 4096 1024 274432
-dtest afa33d58144a62e2600220d737037829 9000 1024 8388608
-dtest 2437152585b6accfcaf50789a0876ab1 4500 2048 8388608
-dtest b250f478f03e70d66435052909374e5f 2250 4096 8388608
-dtest 8b455e8bc41ba222a09797fe7da69a20 20000 1024 16777216
-dtest 4f1396c857daaa6771aaf7379da6c362 10000 2048 16777216
-ftest 7f6505911e756781f55fda6a4a4e1e0e 4096 default device_table.txt
-ltest 1ea1aea6f0741a2d0b3b188246e48f7e 200 1024 123456789 device_table_link.txt
-ltest 846ad72dcc8dfcac7161cc43c9b66bc8 200 1024 1234567890 device_table_link.txt
-ltest ff25a9a4d997f309125f1f042100701b 200 4096 12345678901 device_table_link.txt
-atest 7c4a6bc8b3b74804d5788a133f9cc862 200 1024 H4sIAAAAAAAAA+3WTW6DMBAF4Fn3FD6B8fj3PKAqahQSSwSk9vY1uKssGiJliFretzECJAYeY1s3JM4UKYRlLG7H5ZhdTIHZGevK+ZTYkgrypRFN17EdlKIh5/G3++5d/6N004qbA47er8/fWVduV2aLD7D7/A85C88Ba/ufA/sQIhk25VdA/2+h5t+1gx4/pd7vfv+Hm/ytmfNH/8vr+ql7e3UR8DK6uUx9L/uMtev/3P8p+KX/oyHlZMuqntX/9T34Z9yk9Gco8//xkGWf8Uj+Mbpl/Y+JVJQtq9r5/K+bj3Z474+Xk9wG4JH86/rvyzxAirfYnOw+/+vXWTb+uv9PaV3+JfiSv/WOlJVPf/f5AwAAAAAAAAAAAMD/9A0cPbO/ACgAAA==
-dtest_s 500e2e280ed87569e4ee4df4af617fa7 no 200 1024 0
-dtest_s 500e2e280ed87569e4ee4df4af617fa7 yes 200 1024 0
+dtest 50729be11676bd076a87e9f717bf6933 4096 1024 0
+dtest c4881e4b8ec2f16c4485f05ca505eea0 2048 2048 0
+dtest ab75ddc3e6ca1463395cb4eb866786c8 1024 4096 0
+dtest 17c653ac07a6bc95a0478cfadf12548a 8193 1024 0
+dtest 1956ab02800450688cf8a5700b97096e 8194 1024 0
+dtest 93133de98d7bcf06e3711c9fe162e59f 8193 4096 0
+dtest d7995226a4a20cfba693c1d4c12ed948 8194 2048 0
+dtest d6a96a652b78a6d2265411f60f3e774d 4096 1024 1
+dtest fb6d162ad1bb25d54456aaf1b1dacef3 1024 4096 1
+dtest 2a62fb0f99acc502941ce2a38f405393 4096 1024 12288
+dtest 8e6041a2961c1d103897ec18be297ac0 4096 1024 274432
+dtest afd8508dddb4e22c9dcee029389429bf 9000 1024 8388608
+dtest 5f675e5d13b1ac7931afcaa63a06f8bf 4500 2048 8388608
+dtest a209f04bef0144a77f7b94ab8ba5cf1b 2250 4096 8388608
+dtest 6af1f60458465c4462b19e5756f950e1 20000 1024 16777216
+dtest b367da7acca64663079e37f1f6d9d2e2 10000 2048 16777216
+ftest cfb3a7b6ab59f06a124209b4bb5e973d 4096 default device_table.txt
+ltest 552cca1103514e47997e3ec64e59f487 200 1024 123456789 device_table_link.txt
+ltest 25bf0828a8154a19a045fb67d83f4434 200 1024 1234567890 device_table_link.txt
+ltest 0d4b53f662b8bc7ee6b6721332a3237d 200 4096 12345678901 device_table_link.txt
+atest 8a0e5d06455662928279f9a5aaebe12c 200 1024 H4sIAAAAAAAAA+3WTW6DMBAF4Fn3FD6B8fj3PKAqahQSSwSk9vY1uKssGiJliFretzECJAYeY1s3JM4UKYRlLG7H5ZhdTIHZGevK+ZTYkgrypRFN17EdlKIh5/G3++5d/6N004qbA47er8/fWVduV2aLD7D7/A85C88Ba/ufA/sQIhk25VdA/2+h5t+1gx4/pd7vfv+Hm/ytmfNH/8vr+ql7e3UR8DK6uUx9L/uMtev/3P8p+KX/oyHlZMuqntX/9T34Z9yk9Gco8//xkGWf8Uj+Mbpl/Y+JVJQtq9r5/K+bj3Z474+Xk9wG4JH86/rvyzxAirfYnOw+/+vXWTb+uv9PaV3+JfiSv/WOlJVPf/f5AwAAAAAAAAAAAMD/9A0cPbO/ACgAAA==
+dtest_s 351cf3ab744c0c871a93f198270e597b no 200 1024 0
+dtest_s 351cf3ab744c0c871a93f198270e597b yes 200 1024 0
 
-# Extended attribute tests - skip if setfattr/getfattr not available
-if command -v setfattr >/dev/null 2>&1 && command -v getfattr >/dev/null 2>&1; then
+# Extended attribute tests - skip if xattr/e2fsprogs tools are unavailable
+if command -v setfattr >/dev/null 2>&1 \
+	&& command -v getfattr >/dev/null 2>&1 \
+	&& [ -x /usr/sbin/e2fsck ] \
+	&& [ -x /usr/sbin/debugfs ]; then
 	echo "Testing extended attributes (xattr) support"
 	gen_setup
 	cd $test_dir
@@ -171,7 +174,12 @@ if command -v setfattr >/dev/null 2>&1 && command -v getfattr >/dev/null 2>&1; t
 	fi
 	gen_cleanup
 else
-	echo "SKIP xattr tests (setfattr/getfattr not found)"
+	echo "SKIP xattr tests (xattr/e2fsprogs tools not found)"
+fi
+
+if [ ! -x /usr/sbin/e2fsck ] || [ ! -x /usr/sbin/debugfs ] || [ ! -x /usr/sbin/dumpe2fs ]; then
+	echo "SKIP e2fsprogs integration tests (tools not found)"
+	exit 0
 fi
 
 # ---- Starting image (-x): load existing image and add more content ----
