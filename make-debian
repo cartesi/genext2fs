@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+DEB_SUDO=$(command -v sudo || true)
+DEB_VERSION=${DEB_VERSION:-1.6.2}
+DEB_ARCH=$(dpkg --print-architecture)
+DEB_DESTDIR=release
+
+$DEB_SUDO apt update \
+&& $DEB_SUDO apt install -y --no-install-recommends \
+	autotools-dev \
+	automake \
+	build-essential \
+	libarchive-dev \
+&& ./autogen.sh \
+&& ./configure --enable-libarchive --prefix=/usr \
+&& make \
+&& make install DESTDIR="$DEB_DESTDIR" \
+&& mkdir -p "$DEB_DESTDIR/DEBIAN" \
+&& sed "s|ARG_VERSION|$DEB_VERSION|g;s|ARG_ARCH|$DEB_ARCH|g" tools/templates/control.template > "$DEB_DESTDIR/DEBIAN/control" \
+&& dpkg-deb -Zxz --root-owner-group --build "$DEB_DESTDIR" genext2fs.deb
