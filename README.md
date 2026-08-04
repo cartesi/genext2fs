@@ -60,6 +60,12 @@ tarball parser with very primitive capabilities (e.g. no sparse file
 support, generally no support other than for modern GNU tar without
 fancy options).
 
+**-r, --readjustment fmt**
+
+Increase or set the automatically calculated number of blocks and inodes.
+Use `+N%`, `+Nk`, `+Nki`, `+NM`, `+NMi`, `+NG`, or `+NGi` to add capacity;
+omit `+` to set the calculated value.
+
 **-b, --size-in-blocks blocks**
 
 Size of the image in blocks.

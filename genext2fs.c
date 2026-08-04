@@ -488,6 +488,8 @@ getdelim(char **lineptr, size_t *n, int delim, FILE *stream)
 #define getline(a,b,c) getdelim(a,b,'\n',c)
 #endif /* HAVE_GETLINE */
 
+static void error_msg_and_die(const char *s, ...);
+
 // Convert a numerical string to a float, and multiply the result by an
 // IEC or SI multiplier if provided; supported multipliers are Ki, Mi, Gi, k, M
 // and G.
@@ -520,6 +522,52 @@ SI_atof(const char *nptr)
 			m = 1000 * 1000 * 1000;
 	}
 	return f * m;
+}
+
+static uint64_t suffix(const char *s)
+{
+	const uint64_t k = 1000;
+	struct {
+		const char *str;
+		uint64_t    val;
+	} suffixes[] = {
+		{"k",     k}, {"ki", 1 << 10},
+		{"M",   k*k}, {"Mi", 1 << 20},
+		{"G", k*k*k}, {"Gi", 1 << 30},
+		{"%", UINT64_MAX},
+		{"", 1},
+	};
+	for (int i=0; i<sizeof(suffixes) / sizeof(suffixes[0]); ++i)
+		if (strcmp(suffixes[i].str, s) == 0)
+			return suffixes[i].val;
+	return 0;
+}
+
+/** compute the adjusted value of x considering the suffix(s)
+ *
+ * @param [in] x - value to be adjusted
+ * @param [in] s - adjust string, one of the following formats[1]:
+ *
+ * [1] formats, where "N = [0-9]+":
+ *
+ * +N% +Nk  +NM  +NG +Nki +NMi +NGi
+ *  N%  Nk   NM   NG  Nki  NMi  NGi
+ *
+ *  assert(105   == adjust(100,  "+5%"));
+ *  assert(105   == adjust(100, "105%"));
+ *  assert(1<<10 == adjust(any,   "1k"));
+ *
+ *  @note: result may overflow */
+uint64_t adjust(uint64_t x, char *const s)
+{
+	char *end = s;
+	int inc = s[0] == '+';
+	uintmax_t v = strtoumax(s+inc, &end, 10);
+	uint64_t  m = suffix(end);
+
+	if (m == 0) error_msg_and_die("invalid readjustment\n");
+	if (m == UINT64_MAX) return (inc * x) + x * v / 100; // +? <x> %
+	else                 return (inc * x) + m * v;       // +? <x> k,M,G,ki,Mi,Gi
 }
 
 // endianness swap
@@ -4362,6 +4410,7 @@ showhelp(void)
 	"  -a, --tarball <file>[:path]       Copy from a tar archive into path (or root)\n"
 	"  -B, --block-size <bytes>\n"
 	"  -b, --size-in-blocks <blocks>\n"
+	"  -r, --readjustment <format>       Adjust the automatic block and inode calculation\n"
 	"  -i, --bytes-per-inode <bytes per inode>\n"
 	"  -N, --number-of-inodes <number of inodes>\n"
 	"  -L, --volume-label <string>\n"
@@ -4436,6 +4485,7 @@ main(int argc, char **argv)
 	int i;
 	int c;
 	struct stats stats;
+	char adjust_string[64] = "+0%";
 
 #if HAVE_GETOPT_LONG
 	struct option longopts[] = {
@@ -4447,6 +4497,7 @@ main(int argc, char **argv)
 	  { "size-in-blocks",	required_argument,	NULL, 'b' },
 	  { "bytes-per-inode",	required_argument,	NULL, 'i' },
 	  { "number-of-inodes",	required_argument,	NULL, 'N' },
+	  { "readjustment",     required_argument,      NULL, 'r' },
 	  { "volume-label",     required_argument,      NULL, 'L' },
 	  { "reserved-percentage", required_argument,	NULL, 'm' },
 	  { "creator-os",	required_argument,	NULL, 'o' },
@@ -4466,11 +4517,11 @@ main(int argc, char **argv)
 
 	app_name = argv[0];
 
-	while((c = getopt_long(argc, argv, "x:d:D:a:B:b:i:N:L:m:o:g:e:zfqUPXhVv", longopts, NULL)) != EOF) {
+	while((c = getopt_long(argc, argv, "x:d:D:a:B:b:i:N:r:L:m:o:g:e:zfqUPXhVv", longopts, NULL)) != EOF) {
 #else
 	app_name = argv[0];
 
-	while((c = getopt(argc, argv,      "x:d:D:a:B:b:i:N:L:m:o:g:e:zfqUPXhVv")) != EOF) {
+	while((c = getopt(argc, argv,      "x:d:D:a:B:b:i:N:r:L:m:o:g:e:zfqUPXhVv")) != EOF) {
 #endif /* HAVE_GETOPT_LONG */
 		switch(c)
 		{
@@ -4494,6 +4545,9 @@ main(int argc, char **argv)
 				break;
 			case 'b':
 				nbblocks = SI_atof(optarg);
+				break;
+			case 'r':
+				SNPRINTF(adjust_string, sizeof(adjust_string), "%s", optarg);
 				break;
 			case 'i':
 				bytes_per_inode = SI_atof(optarg);
@@ -4655,6 +4709,7 @@ main(int argc, char **argv)
 				if(nbblocks == prev_nbblocks)
 					break;
 			}
+			nbblocks = adjust(nbblocks, adjust_string);
 		}
 		else
 		{
@@ -4704,7 +4759,7 @@ main(int argc, char **argv)
 		nbresrvd = nbblocks * reserved_frac;
 
 		if(nbinodes == -1)
-			nbinodes = stats.ninodes;
+			nbinodes = adjust(stats.ninodes, adjust_string);
 		else
 			if(stats.ninodes > (unsigned long)nbinodes)
 			{
