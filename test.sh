@@ -129,7 +129,7 @@ if command -v setfattr >/dev/null 2>&1 && command -v getfattr >/dev/null 2>&1; t
 	setfattr -n user.deep -v "nested_val" subdir/nested
 	TZ=UTC-11 touch -t 200502070321.43 testfile1 testfile2 subdir/nested subdir .
 	cd ..
-	./genext2fs -X -B 1024 -N 32 -b 300 -d $test_dir -f -o Linux $test_img
+	./xgenext2fs -X -B 1024 -N 32 -b 300 -d $test_dir -f -o Linux $test_img
 	# e2fsck must pass cleanly
 	if /usr/sbin/e2fsck -fn $test_img > /dev/null 2>&1; then
 		echo "  e2fsck: PASS"
@@ -162,7 +162,7 @@ if command -v setfattr >/dev/null 2>&1 && command -v getfattr >/dev/null 2>&1; t
 	done
 	TZ=UTC-11 touch -t 200502070321.43 file* .
 	cd ..
-	./genext2fs -X -B 1024 -N 40 -b 0 -d $test_dir -f -o Linux $test_img
+	./xgenext2fs -X -B 1024 -N 40 -b 0 -d $test_dir -f -o Linux $test_img
 	if /usr/sbin/e2fsck -fn $test_img > /dev/null 2>&1; then
 		echo "  auto-size e2fsck: PASS"
 	else
@@ -180,13 +180,13 @@ gen_setup
 mkdir -p $test_dir/dir1
 echo "original" > $test_dir/dir1/file1.txt
 TZ=UTC-11 touch -t 200502070321.43 $test_dir/dir1/file1.txt $test_dir/dir1 $test_dir
-./genext2fs -B 1024 -N 32 -b 200 -d $test_dir -f -o Linux t_base.img
+./xgenext2fs -B 1024 -N 32 -b 200 -d $test_dir -f -o Linux t_base.img
 gen_cleanup
 gen_setup
 mkdir -p $test_dir/dir2
 echo "added" > $test_dir/dir2/file2.txt
 TZ=UTC-11 touch -t 200502070321.43 $test_dir/dir2/file2.txt $test_dir/dir2 $test_dir
-./genext2fs -x t_base.img -d $test_dir -f -o Linux $test_img
+./xgenext2fs -x t_base.img -d $test_dir -f -o Linux $test_img
 pass=true
 if ! /usr/sbin/e2fsck -fn $test_img > /dev/null 2>&1; then
 	echo "  e2fsck: FAIL"; pass=false
@@ -208,8 +208,8 @@ gen_setup
 dd if=/dev/zero bs=1024 count=20 of=$test_dir/sparse_candidate 2>/dev/null
 echo "header data here" | dd of=$test_dir/sparse_candidate bs=1 count=17 conv=notrunc 2>/dev/null
 TZ=UTC-11 touch -t 200502070321.43 $test_dir/sparse_candidate $test_dir
-./genext2fs -B 1024 -N 16 -b 100 -d $test_dir -f -o Linux t_noz.img
-./genext2fs -B 1024 -N 16 -b 100 -z -d $test_dir -f -o Linux $test_img
+./xgenext2fs -B 1024 -N 16 -b 100 -d $test_dir -f -o Linux t_noz.img
+./xgenext2fs -B 1024 -N 16 -b 100 -z -d $test_dir -f -o Linux $test_img
 pass=true
 if ! /usr/sbin/e2fsck -fn $test_img > /dev/null 2>&1; then
 	echo "  e2fsck: FAIL"; pass=false
@@ -230,7 +230,7 @@ echo "Testing fill value (-e 255)"
 gen_setup
 echo "small" > $test_dir/tiny.txt
 TZ=UTC-11 touch -t 200502070321.43 $test_dir/tiny.txt $test_dir
-./genext2fs -B 1024 -N 16 -b 32 -d $test_dir -e 255 -f -o Linux $test_img
+./xgenext2fs -B 1024 -N 16 -b 32 -d $test_dir -e 255 -f -o Linux $test_img
 pass=true
 if ! /usr/sbin/e2fsck -fn $test_img > /dev/null 2>&1; then
 	echo "  e2fsck: FAIL"; pass=false
@@ -252,7 +252,7 @@ gen_cleanup
 echo "Testing volume label (-L)"
 gen_setup
 TZ=UTC-11 touch -t 200502070321.43 $test_dir
-./genext2fs -B 1024 -N 16 -b 32 -d $test_dir -L "MYVOLUME" -f -o Linux $test_img
+./xgenext2fs -B 1024 -N 16 -b 32 -d $test_dir -L "MYVOLUME" -f -o Linux $test_img
 pass=true
 if ! /usr/sbin/e2fsck -fn $test_img > /dev/null 2>&1; then
 	echo "  e2fsck: FAIL"; pass=false
@@ -273,7 +273,7 @@ echo "shared content" > $test_dir/original.txt
 ln $test_dir/original.txt $test_dir/hardlink1.txt
 ln $test_dir/original.txt $test_dir/hardlink2.txt
 TZ=UTC-11 touch -t 200502070321.43 $test_dir/original.txt $test_dir
-./genext2fs -B 1024 -N 32 -b 100 -d $test_dir -f -o Linux $test_img
+./xgenext2fs -B 1024 -N 32 -b 100 -d $test_dir -f -o Linux $test_img
 pass=true
 if ! /usr/sbin/e2fsck -fn $test_img > /dev/null 2>&1; then
 	echo "  e2fsck: FAIL"; pass=false
@@ -304,7 +304,7 @@ for i in $(seq 20 -1 1); do
 	TZ=UTC-11 touch -t 200502070321.43 "$p2"
 done
 TZ=UTC-11 touch -t 200502070321.43 $test_dir
-./genext2fs -B 1024 -N 64 -b 200 -d $test_dir -f -o Linux $test_img
+./xgenext2fs -B 1024 -N 64 -b 200 -d $test_dir -f -o Linux $test_img
 pass=true
 if ! /usr/sbin/e2fsck -fn $test_img > /dev/null 2>&1; then
 	echo "  e2fsck: FAIL"; pass=false
@@ -326,7 +326,7 @@ gen_setup
 longname=$(python3 -c "print('A' * 251 + '.txt')")
 echo "long name content" > "$test_dir/$longname"
 TZ=UTC-11 touch -t 200502070321.43 "$test_dir/$longname" $test_dir
-./genext2fs -B 1024 -N 16 -b 100 -d $test_dir -f -o Linux $test_img
+./xgenext2fs -B 1024 -N 16 -b 100 -d $test_dir -f -o Linux $test_img
 pass=true
 if ! /usr/sbin/e2fsck -fn $test_img > /dev/null 2>&1; then
 	echo "  e2fsck: FAIL"; pass=false
@@ -345,7 +345,7 @@ echo "Testing destination path (-d dir:/subpath)"
 gen_setup
 echo "installed file" > $test_dir/myfile.txt
 TZ=UTC-11 touch -t 200502070321.43 $test_dir/myfile.txt $test_dir
-./genext2fs -B 1024 -N 32 -b 200 -d "$test_dir:/usr/local/share" -f -o Linux $test_img
+./xgenext2fs -B 1024 -N 32 -b 200 -d "$test_dir:/usr/local/share" -f -o Linux $test_img
 pass=true
 if ! /usr/sbin/e2fsck -fn $test_img > /dev/null 2>&1; then
 	echo "  e2fsck: FAIL"; pass=false
@@ -357,7 +357,7 @@ else
 	echo "  destination path: FAIL (got '$val')"; pass=false
 fi
 # Also test with auto-size (-b 0) to verify stats accounting
-./genext2fs -B 1024 -N 32 -b 0 -d "$test_dir:/opt/data" -f -o Linux $test_img
+./xgenext2fs -B 1024 -N 32 -b 0 -d "$test_dir:/opt/data" -f -o Linux $test_img
 if ! /usr/sbin/e2fsck -fn $test_img > /dev/null 2>&1; then
 	echo "  auto-size e2fsck: FAIL"; pass=false
 fi
@@ -380,7 +380,7 @@ for d in $(seq 1 10); do
 	done
 done
 TZ=UTC-11 find $test_dir -exec touch -h -t 200502070321.43 {} +
-./genext2fs -B 1024 -b 0 -d $test_dir -f -o Linux $test_img
+./xgenext2fs -B 1024 -b 0 -d $test_dir -f -o Linux $test_img
 pass=true
 if ! /usr/sbin/e2fsck -fn $test_img > /dev/null 2>&1; then
 	echo "  e2fsck: FAIL"; pass=false

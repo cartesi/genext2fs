@@ -30,7 +30,7 @@ calc_digest () {
 	fi
 }
 
-# dgen - Exercises the -d option of genext2fs.
+# dgen - Exercises the -d option of xgenext2fs.
 # Creates an image with a file of given size.
 dgen () {
 	gen_setup
@@ -49,10 +49,10 @@ dgen_raw () {
 	chmod 777 file.$size
 	TZ=UTC-11 touch -t 200502070321.43 file.$size .
 	cd ..
-	./genext2fs -B $blocksz -N 17 -b $blocks -d $test_dir -f -o Linux -q 0 $test_img
+	./xgenext2fs -B $blocksz -N 17 -b $blocks -d $test_dir -f -o Linux -q 0 $test_img
 }
 
-# fgen - Exercises the -D option of genext2fs.
+# fgen - Exercises the -D option of xgenext2fs.
 # Creates an image with the devices listed in the given spec file.
 fgen () {
 	stdin=$1; blocks=$2; fname=$4
@@ -61,13 +61,13 @@ fgen () {
 	cp $origin_dir/$fname $test_dir
 	TZ=UTC-11 touch -t 200502070321.43 $test_dir/$fname
 	if [ "$stdin" = "y" ]; then
-		./genext2fs -N 92 -b $blocks -D - -f -o Linux $test_img < $test_dir/$fname
+		./xgenext2fs -N 92 -b $blocks -D - -f -o Linux $test_img < $test_dir/$fname
 	else
-		./genext2fs -N 92 -b $blocks -D $test_dir/$fname -f -o Linux $test_img
+		./xgenext2fs -N 92 -b $blocks -D $test_dir/$fname -f -o Linux $test_img
 	fi
 }
 
-# lgen - Exercises the -d option of genext2fs, with symlink
+# lgen - Exercises the -d option of xgenext2fs, with symlink
 # and a device table
 # Creates an image with a symlink of variable length, then
 # uses a device table to change its uid/gid
@@ -83,13 +83,13 @@ lgen () {
 	TZ=UTC-11 touch -h -t 201309241353.59 symlink .
 	cd ..
 	if [ "$stdin" = "y" ]; then
-		./genext2fs -B $blocksz -N 234 -b $blocks -d $test_dir -D - -f -o Linux -q 0 $test_img < $origin_dir/$devtable
+		./xgenext2fs -B $blocksz -N 234 -b $blocks -d $test_dir -D - -f -o Linux -q 0 $test_img < $origin_dir/$devtable
 	else
-		./genext2fs -B $blocksz -N 234 -b $blocks -d $test_dir -D $origin_dir/$devtable -f -o Linux -q 0 $test_img
+		./xgenext2fs -B $blocksz -N 234 -b $blocks -d $test_dir -D $origin_dir/$devtable -f -o Linux -q 0 $test_img
 	fi
 }
 
-# agen - Exercises the -a option of genext2fs.
+# agen - Exercises the -a option of xgenext2fs.
 # Creates an image with a file of given size.
 agen () {
 	stdin=$1; blocks=$2; blocksz=$3; tarball=$4
@@ -97,8 +97,8 @@ agen () {
 	gen_setup
 	echo $tarball | base64 -d | gzip -dc > "$test_dir/input.tar"
 	if [ "$stdin" = "y" ]; then
-		./genext2fs -B $blocksz -N 17 -b $blocks -a - -f -o Linux $test_img < "$test_dir/input.tar"
+		./xgenext2fs -B $blocksz -N 17 -b $blocks -a - -f -o Linux $test_img < "$test_dir/input.tar"
 	else
-		./genext2fs -B $blocksz -N 17 -b $blocks -a "$test_dir/input.tar" -f -o Linux $test_img
+		./xgenext2fs -B $blocksz -N 17 -b $blocks -a "$test_dir/input.tar" -f -o Linux $test_img
 	fi
 }

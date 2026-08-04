@@ -34,7 +34,7 @@ jobs:
       - name: Extract artifacts from image
         run: |
           mkdir artifacts
-          make -f build.mk copy IMG=${{ github.repository_owner }}/genext2fs:${{ matrix.arch }} BUILD_PLATFORM=linux/${{ matrix.arch }} CP_FROM=genext2fs.deb CP_TO=artifacts/genext2fs_${{ matrix.arch }}.deb
+          make -f build.mk copy IMG=${{ github.repository_owner }}/genext2fs:${{ matrix.arch }} BUILD_PLATFORM=linux/${{ matrix.arch }} CP_FROM=xgenext2fs.deb CP_TO=artifacts/xgenext2fs_${{ matrix.arch }}.deb
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
@@ -56,7 +56,7 @@ jobs:
         with:
           prerelease: true
           files: |
-            artifacts_amd64/genext2fs_amd64.deb
-            artifacts_arm64/genext2fs_arm64.deb
+            artifacts_amd64/xgenext2fs_amd64.deb
+            artifacts_arm64/xgenext2fs_arm64.deb
         env:
           GITHUB_TOKEN: ${{ secrets.CI_TOKEN }}

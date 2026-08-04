@@ -8,7 +8,7 @@ for f in \
 	configure config.* \
 	depcomp install-sh ltmain.sh missing mkinstalldirs libtool \
 	stamp-h1 \
-	genext2fs
+	xgenext2fs
 do
 	rm -rf $f
 done

@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH GENEXT2FS 8 "August 19, 2006"
+.TH XGENEXT2FS 8 "August 19, 2006"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -16,12 +16,12 @@
 .\" .sp <n>    insert n+1 empty lines
 .\" for manpage-specific macros, see man(7)
 .SH NAME
-genext2fs \- ext2 filesystem generator for embedded systems
+xgenext2fs \- ext2 filesystem generator for embedded systems
 .SH SYNOPSIS
-.B genext2fs
+.B xgenext2fs
 .RI "[ options ] [ output\-image ]"
 .SH DESCRIPTION
-\fBgenext2fs\fP generates an ext2 filesystem
+\fBxgenext2fs\fP generates an ext2 filesystem
 as a normal (non-root) user. It does not require you to mount
 the image file to copy files on it, nor does it require that
 you become the superuser to make device nodes.
@@ -62,7 +62,7 @@ All specified inodes receive the mtime of \fBspec-file\fP itself.
 .BI "\-a, \-\-tarball file[:path]"
 Add the given archive (tarball) contents at a particular path (by default
 the root).
-Note: if not compiled with `libarchive`, genext2fs will use a builtin
+Note: if not compiled with `libarchive`, xgenext2fs will use a builtin
 tarball parser with very primitive capabilities (e.g. no sparse file
 support, generally no support other than for modern GNU tar without
 fancy options).
@@ -132,7 +132,7 @@ By default, extended attributes are not copied.
 Print resulting filesystem structure.
 .TP
 .BI "\-V, \-\-version"
-Print genext2fs version.
+Print xgenext2fs version.
 .TP
 .BI "\-h, \-\-help"
 Display help.
@@ -144,7 +144,7 @@ Standardized date for reproducible builds, see https://reproducible-builds.org/d
 
 .EX
 .B
-genext2fs -r +5% -d src fs.ext2
+xgenext2fs -r +5% -d src fs.ext2
 .EE
 
 Create a filesystem with the files from
@@ -153,7 +153,7 @@ directory. Compute blocks and inodes automatically and finally increment their s
 
 .EX
 .B
-genext2fs -b 1440 -d src /dev/fd0
+xgenext2fs -b 1440 -d src /dev/fd0
 .EE
 
 All files in the 
@@ -165,7 +165,7 @@ usual.
 
 .EX
 .B
-genext2fs -b 1024 -d src -D device_table.txt flashdisk.img
+xgenext2fs -b 1024 -d src -D device_table.txt flashdisk.img
 .EE
 
 This example builds a filesystem from all the files in 

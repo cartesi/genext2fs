@@ -1,4 +1,4 @@
-Package: genext2fs
+Package: xgenext2fs
 Version: ARG_VERSION
 Section: utils
 Priority: optional

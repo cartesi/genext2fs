@@ -44,7 +44,7 @@ pass () {
 	gen_cleanup
 }
 
-# dtest_mount - Exercise the -d option of genext2fs.
+# dtest_mount - Exercise the -d option of xgenext2fs.
 dtest_mount () {
 	size=$3
 	dgen $@
@@ -56,7 +56,7 @@ dtest_mount () {
 	pass dtest $@
 }
 
-# ftest_mount - Exercise the -D option of genext2fs.
+# ftest_mount - Exercise the -D option of xgenext2fs.
 ftest_mount () {
 	fname=$3
 	fgen $@
@@ -77,7 +77,7 @@ ftest_mount () {
 	pass ftest $@
 }
 
-# ltest_mount - Exercise the -d option of genext2fs, with symlink and device table.
+# ltest_mount - Exercise the -d option of xgenext2fs, with symlink and device table.
 ltest_mount () {
 	appendage=$3
 	lgen $@

@@ -1,4 +1,4 @@
-# [Examples have been moved to the manual page, genext2fs(8).]
+# [Examples have been moved to the manual page, xgenext2fs(8).]
 #
 #<name>		<type>	<mode>	<uid>	<gid>	<major>	<minor>	<start>	<inc>	<count>
 /dev		d	755	0	0	-	-	-	-	-

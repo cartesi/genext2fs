@@ -18,4 +18,4 @@ $DEB_SUDO apt update \
 && make install DESTDIR="$DEB_DESTDIR" \
 && mkdir -p "$DEB_DESTDIR/DEBIAN" \
 && sed "s|ARG_VERSION|$DEB_VERSION|g;s|ARG_ARCH|$DEB_ARCH|g" tools/templates/control.template > "$DEB_DESTDIR/DEBIAN/control" \
-&& dpkg-deb -Zxz --root-owner-group --build "$DEB_DESTDIR" genext2fs.deb
+&& dpkg-deb -Zxz --root-owner-group --build "$DEB_DESTDIR" xgenext2fs.deb

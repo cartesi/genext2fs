@@ -1,23 +1,23 @@
-GENEXT2FS
-=========
+XGENEXT2FS
+==========
 
-genext2fs - ext2 filesystem generator for embedded systems
+xgenext2fs - ext2 filesystem generator for embedded systems
 
 SYNOPSIS
 --------
 
-`genext2fs [ options ] [ output-image ]`
+`xgenext2fs [ options ] [ output-image ]`
 
 DESCRIPTION
 -----------
 
-**genext2fs** generates an ext2 filesystem as a normal (non-root) user.
+**xgenext2fs** generates an ext2 filesystem as a normal (non-root) user.
 It does not require you to mount the image file to copy files on it, nor
 does it require that you become the superuser to make device nodes.
 
 The filesystem image is created in the file *output-image*. If not
 specified, it is sent to stdout. The `-d` and `-a` options support reading
-from stdin if a single hyphen is given as an argument. Thus, genext2fs
+from stdin if a single hyphen is given as an argument. Thus, xgenext2fs
 can be used as part of a pipeline without any temporary files.
 
 By default, the maximum number of inodes in the filesystem is the
@@ -55,7 +55,7 @@ All specified inodes receive the mtime of **spec-file** itself.
 Add the given archive (tarball) contents at a particular path (by default
 the root). If **file** is a hyphen, then the tarball will be read from
 standard input.
-Note: if not compiled with `libarchive`, genext2fs will use a builtin
+Note: if not compiled with `libarchive`, xgenext2fs will use a builtin
 tarball parser with very primitive capabilities (e.g. no sparse file
 support, generally no support other than for modern GNU tar without
 fancy options).
@@ -148,7 +148,7 @@ Print resulting filesystem structure.
 
 **-V, --version**
 
-Print genext2fs version.
+Print xgenext2fs version.
 
 **-h, --help**
 
@@ -166,12 +166,12 @@ https://reproducible-builds.org/docs/source-date-epoch/ for more information.
 EXAMPLES
 --------
 
-**genext2fs -b 1440 -d src /dev/fd0**
+**xgenext2fs -b 1440 -d src /dev/fd0**
 
 All files in the *src* directory will be written to **/dev/fd0** as a
 new ext2 filesystem image. You can then mount the floppy as usual.
 
-**genext2fs -b 1024 -d src -D devicetable.txt flashdisk.img**
+**xgenext2fs -b 1024 -d src -D devicetable.txt flashdisk.img**
 
 This example builds a filesystem from all the files in *src*, then
 device nodes are created based on the contents of the file
